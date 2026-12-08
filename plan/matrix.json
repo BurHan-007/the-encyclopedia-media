@@ -1,0 +1,205 @@
+{
+ "phase1_start": "2026-12-09 am",
+ "posts_per_day": 2,
+ "slots": {
+  "am": "7:30 IST",
+  "pm": "18:30 IST"
+ },
+ "subtopics": [
+  "Phones & ₹ prices",
+  "AI tools & apps",
+  "App rules, scams & online safety (India)",
+  "ISRO & space",
+  "Money, jobs & startups"
+ ],
+ "formats": [
+  {
+   "id": "roundup",
+   "name": "News roundup",
+   "len": "35-45 s",
+   "how": "2-3 stories, hook = the strongest one"
+  },
+  {
+   "id": "deep_dive",
+   "name": "Single-story deep dive",
+   "len": "20-30 s",
+   "how": "one story only: what happened, the key number, why it matters to an Indian viewer"
+  },
+  {
+   "id": "x_vs_y",
+   "name": "X vs Y",
+   "len": "20-30 s",
+   "how": "two products/plans/options side by side on 2-3 points, ends with which one wins for whom"
+  },
+  {
+   "id": "price_alert",
+   "name": "Price / launch alert",
+   "len": "15-25 s",
+   "how": "the ₹ price or launch date up front, what you get, who should care, when/where"
+  },
+  {
+   "id": "myth_fact",
+   "name": "Myth vs fact",
+   "len": "20-30 s",
+   "how": "open on a common belief, flip it with the fact and the proof"
+  },
+  {
+   "id": "should_you",
+   "name": "Should you...?",
+   "len": "20-30 s",
+   "how": "a yes/no verdict (buy / update / use / worry) with 2 quick reasons"
+  }
+ ],
+ "order": [
+  {
+   "cell": 1,
+   "subtopic": "Phones & ₹ prices",
+   "format": "roundup"
+  },
+  {
+   "cell": 2,
+   "subtopic": "AI tools & apps",
+   "format": "deep_dive"
+  },
+  {
+   "cell": 3,
+   "subtopic": "App rules, scams & online safety (India)",
+   "format": "x_vs_y"
+  },
+  {
+   "cell": 4,
+   "subtopic": "ISRO & space",
+   "format": "price_alert"
+  },
+  {
+   "cell": 5,
+   "subtopic": "Money, jobs & startups",
+   "format": "myth_fact"
+  },
+  {
+   "cell": 6,
+   "subtopic": "Phones & ₹ prices",
+   "format": "should_you"
+  },
+  {
+   "cell": 7,
+   "subtopic": "AI tools & apps",
+   "format": "roundup"
+  },
+  {
+   "cell": 8,
+   "subtopic": "App rules, scams & online safety (India)",
+   "format": "deep_dive"
+  },
+  {
+   "cell": 9,
+   "subtopic": "ISRO & space",
+   "format": "x_vs_y"
+  },
+  {
+   "cell": 10,
+   "subtopic": "Money, jobs & startups",
+   "format": "price_alert"
+  },
+  {
+   "cell": 11,
+   "subtopic": "Phones & ₹ prices",
+   "format": "myth_fact"
+  },
+  {
+   "cell": 12,
+   "subtopic": "AI tools & apps",
+   "format": "should_you"
+  },
+  {
+   "cell": 13,
+   "subtopic": "App rules, scams & online safety (India)",
+   "format": "roundup"
+  },
+  {
+   "cell": 14,
+   "subtopic": "ISRO & space",
+   "format": "deep_dive"
+  },
+  {
+   "cell": 15,
+   "subtopic": "Money, jobs & startups",
+   "format": "x_vs_y"
+  },
+  {
+   "cell": 16,
+   "subtopic": "Phones & ₹ prices",
+   "format": "price_alert"
+  },
+  {
+   "cell": 17,
+   "subtopic": "AI tools & apps",
+   "format": "myth_fact"
+  },
+  {
+   "cell": 18,
+   "subtopic": "App rules, scams & online safety (India)",
+   "format": "should_you"
+  },
+  {
+   "cell": 19,
+   "subtopic": "ISRO & space",
+   "format": "roundup"
+  },
+  {
+   "cell": 20,
+   "subtopic": "Money, jobs & startups",
+   "format": "deep_dive"
+  },
+  {
+   "cell": 21,
+   "subtopic": "Phones & ₹ prices",
+   "format": "x_vs_y"
+  },
+  {
+   "cell": 22,
+   "subtopic": "AI tools & apps",
+   "format": "price_alert"
+  },
+  {
+   "cell": 23,
+   "subtopic": "App rules, scams & online safety (India)",
+   "format": "myth_fact"
+  },
+  {
+   "cell": 24,
+   "subtopic": "ISRO & space",
+   "format": "should_you"
+  },
+  {
+   "cell": 25,
+   "subtopic": "Money, jobs & startups",
+   "format": "roundup"
+  },
+  {
+   "cell": 26,
+   "subtopic": "Phones & ₹ prices",
+   "format": "deep_dive"
+  },
+  {
+   "cell": 27,
+   "subtopic": "AI tools & apps",
+   "format": "x_vs_y"
+  },
+  {
+   "cell": 28,
+   "subtopic": "App rules, scams & online safety (India)",
+   "format": "price_alert"
+  },
+  {
+   "cell": 29,
+   "subtopic": "ISRO & space",
+   "format": "myth_fact"
+  },
+  {
+   "cell": 30,
+   "subtopic": "Money, jobs & startups",
+   "format": "should_you"
+  }
+ ]
+}
