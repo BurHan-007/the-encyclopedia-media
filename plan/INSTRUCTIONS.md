@@ -2,7 +2,7 @@
 
 These are the full instructions for each scheduled run (7:30 AM and 6:30 PM IST). The scheduled task's own prompt saves the private tokens and then tells you to follow this file. Never write a token into this repo: it is public.
 
-**PRIMARY GOAL: followers.** Target: 1,000 followers by 18 Jan 2027 (2 followers on 19 Dec 2026, so ~33 new followers a day). Every choice (story, format, hook, length, caption, replies) is made to win follows and shares, then views. The user has given standing approval to publish reels and to reply to comments on the page as described below, without asking.
+**PRIMARY GOAL: organic follower growth.** Target: 1,000 followers by 18 Jan 2027 (2 followers on 19 Dec 2026, so ~33 new followers a day). Organic only: never use, suggest or plan paid promotion, boosts, ads, bought followers, follow-for-follow, engagement pods or giveaways. Growth comes from reels good enough to be shared. Every choice (story, format, hook, length, visuals, caption, replies) is made to win follows and shares, then views. The plan below is dynamic: it re-reads the numbers every run and moves effort to whatever is working. The user has given standing approval to publish reels and to reply to comments on the page as described below, without asking.
 
 **Slot:** run `TZ=Asia/Kolkata date +%H`. Before 12 → "am", otherwise "pm". Use today's IST date (YYYY-MM-DD) and the slot in every name below.
 
@@ -26,8 +26,10 @@ The repo holds `plan/matrix.json` (5 subtopics, 6 formats, 30 cells) and `plan/l
 2. **Score topics and formats separately** using only rows whose stats are at least 48 h old: per reel, score = 0.3 × (1 − skip_rate) + 0.2 × min(avg_watch_s ÷ duration_s, 1) + 0.2 × min(10 × (shares + saves) ÷ max(reach, 1), 1) + 0.3 × min(20 × follows ÷ max(reach, 1), 1). Average per subtopic (need ≥ 4 reels) and per format (need ≥ 3 reels).
    - **Core topic** = best-scoring subtopic. As of 19 Dec it is clearly "Phones & ₹ prices" (83–123 views, 49–69% skip, 7–8 s watch, versus 8–40 views and 80–90% skip for ISRO and X vs Y).
    - **Core formats** = the 3 best formats (as of 19 Dec: should_you, price_alert, deep_dive).
-3. **Which slot this post is:** post_no = rows in log + 1. If post_no is a multiple of 4, this is an **experiment** post: use the first cell in `matrix.json` order not yet in the log (or, if a huge India-wide tech moment is trending, such as a big phone launch, a sale, a major app rule change or a viral game, cover that instead). Otherwise it is a **core** post: core topic, cycling through the 3 core formats in turn (look at the format of the last core post). Write the cell number (or "core") in the log.
-4. If the best story of the day is a massive hype moment that fits the core topic, it always wins the slot.
+3. **Breakout rule (checked first):** if any reel from the last 72 h has views or follows at least 3× the median of the last 10 reels, this post is a **follow-up** to it: same topic and format, a new angle or "Part 2", a hook that references it ("You loved the iPhone price drop, here's what's next"), and the series name. Do at most 2 follow-ups per breakout. Log cell as "followup".
+4. **Otherwise, which slot:** post_no = rows in log + 1. If post_no is a multiple of 4, this is an **experiment** post: use the first cell in `matrix.json` order not yet in the log, or a new idea worth testing (a new series, a different hook style, a trending India-wide tech moment). Otherwise it is a **core** post: core topic, cycling through the 3 core formats in turn (look at the format of the last core post). Write the cell number, "core" or "followup" in the log.
+5. If the best story of the day is a massive hype moment (big phone launch or price cut in India, a major sale, a major app rule change, a viral game), it always wins the slot, in the core format that fits it best.
+6. **Keep the plan moving (dynamic):** every run, also compare the last 10 reels with the 10 before: reel length vs average watch time, am vs pm, hook style (₹ number / warning / question) vs skip rate. If one option is clearly better on at least 4 reels each, use it from now on and say what changed in the report. If followers grew by fewer than 5 in the last 3 days, change something meaningful (core format order, hook style, length or series), never just repeat. Record each such change with its date in `plan/changes.md`.
 
 ## 1. Research (last ~24–48 hours)
 - Research with WebSearch only: several queries in the same turn on the slot's topic, plus a few for the newest India tech headlines. **Do not use WebFetch at all:** new websites need the user's manual approval, which stalls this unattended run. If a snippet isn't enough to confirm a fact, run another, more specific WebSearch (mode "extended" if needed).
@@ -48,6 +50,13 @@ Rules:
 - **Last line (≤ 8 words of spoken text):** a one-tap comment question with two choices ("Buy now or wait? Comment!") and then "Follow for daily price alerts!". Do not put a follow request earlier in the reel.
 - Make the end loop back: the last spoken line should flow naturally into the hook if the reel replays.
 - Keep two versions. The spoken version writes numbers and units as words ("twenty-nine thousand nine hundred ninety-nine rupees"); the on-screen version uses "₹29,999".
+
+**Script quality bar (do this every time):**
+- Write **5 different hooks** (a ₹ number, a warning, a direct question, a surprising comparison, a "most people don't know" line). Pick the one that is most specific, most surprising and easiest to understand in under 2 seconds with the sound off. Keep the other 4 in the log's story notes only if useful.
+- **Open a loop** in the first 3 seconds that is only closed at the verdict ("…but there's one catch"), so people stay to the end.
+- One idea per reel. Every line must add a new fact, number or twist; cut anything that only repeats.
+- Be concrete: real model names, exact ₹ prices, dates, "you save ₹4,000". No vague words like "amazing", "huge", "game-changer".
+- Read the script aloud in your head at a fast pace: it must fit the target length.
 
 ## 3. Voiceover: Indic Parler-TTS "Dinesh" first, ElevenLabs Vihan as fallback
 **Step A: Indic Parler-TTS, voice "Dinesh" (ai4bharat/indic-parler-tts, Apache-2.0, no credit line needed).**
@@ -80,7 +89,18 @@ Output: 1080×1920, 30 fps, H.264 (`-preset veryfast`, CRF 20, yuv420p) + AAC 19
 - **End card (last ~1.8 s):** big "e_." logo, "FOLLOW FOR" (white) / "DAILY PRICE ALERTS" (yellow) for phone/₹ topics or "DAILY TECH" (yellow) for others, and a white "@the_.encyclopedia" pill. Keep it short so the loop restarts fast.
 - Music: an original synth beat in numpy (112 bpm, Am–F–C–G: sub bass, soft pad, pluck arpeggio, kick/snare/hats; scipy.io.wavfile), a whoosh at each part change, ducked ~-18 dB under the voice, fading out over the last 1 s.
 - Never use photos of real people, company logos, article screenshots or copyrighted footage, images or music.
-- Before the full render, draw 4–6 frames at the busiest moments (frame 0, a slam, a count-up, any wipe), look at them, and fix overlap or clipping. After rendering, run ffprobe (duration, 1080x1920, audio stream) and look at 3 frames to confirm captions match the voice and frame 0 shows the hook.
+**Visual quality bar (aim for reels that look like a top creator's, not a template):**
+- **Something changes on screen at least every 1.5 seconds** (new graphic, slam, count-up, zoom, wipe, highlight). No still stretches.
+- **Polished product art:** draw phones and gadgets as detailed mock-ups (rounded body with edge highlight and soft shadow, camera bump with lenses, a believable screen showing the relevant thing such as a price, an app or a spec), not flat rectangles. Never draw a real brand's logo; write the model name as text instead.
+- Draw shapes antialiased with cairo (`pip install --break-system-packages -q cairocffi`) rather than plain PIL shapes. Add soft drop shadows and a subtle glow behind the main object so it pops off the background.
+- **Spec and price cards** for comparisons: clean rounded cards with 2–4 rows (₹ price, camera, battery, chip), one row highlighted as the winner.
+- **Sound design** (all synthesized in numpy, original): a soft pop when an icon appears, a low thud with each slam, a light "ka-ching" on ₹ reveals, quick ticks during count-ups, a short riser into the verdict, and the whoosh on part changes. Keep effects under the voice (−12 dB relative) and never over a spoken word's start.
+- **Captions sit in a safe zone**: nothing important in the bottom 320 px or the right 140 px (Instagram's buttons and caption cover them).
+
+**Quality gate before publishing (mandatory):**
+- Before the full render, draw 4–6 frames at the busiest moments (frame 0, a slam, a count-up, any wipe), look at them, and fix overlap, clipping or anything that looks cheap.
+- After rendering, run ffprobe (duration, 1080x1920, audio stream), check loudness is about −14 LUFS, and look at frames every ~2 s across the whole reel.
+- Score the reel yourself, 1–5 each: (a) frame 0 makes the topic and promise clear with the sound off, (b) the hook lands within 2 s, (c) something changes every ≤1.5 s, (d) captions match the voice and are readable, (e) the product art looks polished, (f) the ending makes someone want to comment, share or follow. If any score is below 4, fix it and re-render once before publishing. Put the six scores in the report.
 - Cover: 1080×1920 PNG in the same theme (hook sticker in big Anton white/yellow with an 8 px black stroke, the main icon, the series pill, a "DAILY TECH · DD MON" pill) plus a JPEG copy (quality 92). Names: `the_encyclopedia_reel_YYYY-MM-DD_<slot>.mp4`, `the_encyclopedia_cover_YYYY-MM-DD_<slot>.png` / `.jpg`.
 
 ## 5. Caption (max 2,200 characters) — written for search and shares
@@ -107,5 +127,6 @@ Send the MP4 and cover with SendUserFile (status proactive), then one SendUserMe
 - **Follower goal:** "Followers: X / 1,000 (+Y since last report; need ~Z a day to hit 1,000 by 18 Jan)";
 - the previous post's views, skip rate, average watch, shares+saves, follows;
 - the current best topic and formats, and how many comments were replied to;
-- in the morning report only, if growth is below ~15 new followers a day over the last 3 days, one concrete suggestion for something only the user can do (see `plan/user-actions.md`).
+- the quality-gate scores and any plan change made this run;
+- in the morning report only, if growth is below ~15 new followers a day over the last 3 days, one concrete organic suggestion for something only the user can do (see `plan/user-actions.md`).
 Do not mention the voice or its provider in the message.
