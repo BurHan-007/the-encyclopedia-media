@@ -38,22 +38,26 @@ The repo holds `plan/matrix.json` (5 subtopics, 6 formats, 30 cells) and `plan/l
 - Write everything in your own words.
 
 ## 2. Script: short, sharp, follow-worthy
-Formats (target reel length; shorter is better, our average watch time is 2–8 s):
-- **should_you** (18–25 s, 45–65 words): a yes/no verdict (buy / wait / update / avoid) with 2 quick reasons and who it's for.
-- **price_alert** (15–20 s, 35–50 words): the ₹ price or drop in the hook, what you get, who should grab it, until when.
-- **deep_dive** (20–28 s, 50–70 words): one story: what happened, the key number, what it means for an Indian viewer.
-- **roundup** (30–40 s, 80–100 words), **x_vs_y** and **myth_fact** (20–28 s, 50–70 words) for experiment posts only.
+**Why reels stall at ~100 views (analysis, 20 Dec):** Instagram first shows each reel to a test group of ~100 non-followers and only pushes it further if that group watches most of it, rewatches and shares. Our first 28 reels: average watch 2–8 s (median 5 s) no matter how long the reel was (24–44 s), so viewers saw only 7–29% of each reel; 0 shares on almost all; skip rates 49–88%. So every reel stopped at the test group. **The fix is retention: short reels that are watched to the end and replayed.**
+
+Formats (target reel length; keep it SHORT):
+- **should_you** (10–15 s, 25–40 words): the question, two fast reasons, the verdict revealed in the last 2–3 s.
+- **price_alert** (8–12 s, 20–30 words): the product and "guess the price" tension, the ₹ price revealed near the end, who should grab it.
+- **deep_dive** (12–18 s, 30–45 words): one surprising fact, why it matters to you, the twist at the end.
+- **roundup** (20–25 s, 50–60 words, max 2 stories), **x_vs_y** and **myth_fact** (12–18 s, 30–45 words) for experiment posts only.
 
 Rules:
 - **Line 1 = hook, landing in the first 2 seconds:** a ₹ number, a "don't buy X yet" warning, or a direct "you" question. One clear promise. No greeting, no "Hi guys", no "Story one/two" numbering.
 - Short sentences, ₹ prices, light desi touches. One "Why care?"-style line on what it means for the viewer.
-- **Last line (≤ 8 words of spoken text):** a one-tap comment question with two choices ("Buy now or wait? Comment!") and then "Follow for daily price alerts!". Do not put a follow request earlier in the reel.
+- **No spoken outro.** Put the comment question and the follow line in the caption and on the 1 s end card, not in the voiceover, so the spoken reel ends on the payoff.
 - Make the end loop back: the last spoken line should flow naturally into the hook if the reel replays.
 - Keep two versions. The spoken version writes numbers and units as words ("twenty-nine thousand nine hundred ninety-nine rupees"); the on-screen version uses "₹29,999".
 
 **Script quality bar (do this every time):**
 - Write **5 different hooks** (a ₹ number, a warning, a direct question, a surprising comparison, a "most people don't know" line). Pick the one that is most specific, most surprising and easiest to understand in under 2 seconds with the sound off. Keep the other 4 in the log's story notes only if useful.
-- **Open a loop** in the first 3 seconds that is only closed at the verdict ("…but there's one catch"), so people stay to the end.
+- **Open a loop** in the first 2 seconds and close it only in the last 20% of the reel. Never reveal the answer, price or catch early: on 20 Dec the hook's "one catch" was explained at 5 s, and the average viewer left at 7 s.
+- **Payoff at the end, then loop:** the last spoken line delivers the reveal and runs straight back into the hook (no outro speech). The end card is at most 1 s.
+- **Make it worth sharing or saving:** a money-saving or warning angle someone would send to a friend or family member ("Send this to whoever is buying a phone", "Save this before Diwali sale"), not just "news".
 - One idea per reel. Every line must add a new fact, number or twist; cut anything that only repeats.
 - Be concrete: real model names, exact ₹ prices, dates, "you save ₹4,000". No vague words like "amazing", "huge", "game-changer".
 - Read the script aloud in your head at a fast pace: it must fit the target length.
@@ -86,7 +90,7 @@ Output: 1080×1920, 30 fps, H.264 (`-preset veryfast`, CRF 20, yuv420p) + AAC 19
 - **Moving numbers:** ₹ amounts, percentages, counts and dates count up with an ease-out over ~1.0–1.2 s (₹ rounded to the nearest 100 while counting).
 - **Part change:** 0.14 s before each new part, a diagonal colour wipe (0.28 s) in the next segment's colour, with a whoosh.
 - Captions at y≈1360: uppercase Anton 112 px (shrink to fit 960 px), white with a 9 px black stroke; key words and the active word in yellow with a 12 px rounded yellow underline under the active word; each chunk pops in (scale 0.9→1, 0.18 s). Phrase-aware chunks of 1–3 words, breaking after punctuation, never ending on a small linking word (in, to, the, a, of, up, your, and, for), no one-word orphan at a line end (allow 4 then). Remove trailing full stops, commas and colons (keep ? and !).
-- **End card (last ~1.8 s):** big "e_." logo, "FOLLOW FOR" (white) / "DAILY PRICE ALERTS" (yellow) for phone/₹ topics or "DAILY TECH" (yellow) for others, and a white "@the_.encyclopedia" pill. Keep it short so the loop restarts fast.
+- **End card (last ~1 s):** big "e_." logo, "FOLLOW FOR" (white) / "DAILY PRICE ALERTS" (yellow) for phone/₹ topics or "DAILY TECH" (yellow) for others, and a white "@the_.encyclopedia" pill. Keep it short so the loop restarts fast.
 - Music: an original synth beat in numpy (112 bpm, Am–F–C–G: sub bass, soft pad, pluck arpeggio, kick/snare/hats; scipy.io.wavfile), a whoosh at each part change, ducked ~-18 dB under the voice, fading out over the last 1 s.
 - Never use photos of real people, company logos, article screenshots or copyrighted footage, images or music.
 **Visual quality bar (aim for reels that look like a top creator's, not a template):**
@@ -99,8 +103,8 @@ Output: 1080×1920, 30 fps, H.264 (`-preset veryfast`, CRF 20, yuv420p) + AAC 19
 
 **Quality gate before publishing (mandatory):**
 - Before the full render, draw 4–6 frames at the busiest moments (frame 0, a slam, a count-up, any wipe), look at them, and fix overlap, clipping or anything that looks cheap.
-- After rendering, run ffprobe (duration, 1080x1920, audio stream), check loudness is about −14 LUFS, and look at frames every ~2 s across the whole reel.
-- Score the reel yourself, 1–5 each: (a) frame 0 makes the topic and promise clear with the sound off, (b) the hook lands within 2 s, (c) something changes every ≤1.5 s, (d) captions match the voice and are readable, (e) the product art looks polished, (f) the ending makes someone want to comment, share or follow. If any score is below 4, fix it and re-render once before publishing. Put the six scores in the report.
+- After rendering, run ffprobe (duration, 1080x1920, audio stream), measure loudness with ffmpeg ebur128 and re-apply loudnorm until it is −14 LUFS (±1; the 20 Dec reel was −17, too quiet), and look at frames every ~2 s across the whole reel.
+- Score the reel yourself, 1–5 each: (a) frame 0 makes the topic and promise clear with the sound off, (b) the hook lands within 2 s, (c) something changes every ≤1.5 s, (d) captions match the voice and are readable, (e) the product art looks polished, (f) the payoff comes in the last 20% and nothing gives it away earlier, (g) the reel is within the format's length. If any score is below 4, fix it and re-render once before publishing. Put the seven scores in the report.
 - Cover: 1080×1920 PNG in the same theme (hook sticker in big Anton white/yellow with an 8 px black stroke, the main icon, the series pill, a "DAILY TECH · DD MON" pill) plus a JPEG copy (quality 92). Names: `the_encyclopedia_reel_YYYY-MM-DD_<slot>.mp4`, `the_encyclopedia_cover_YYYY-MM-DD_<slot>.png` / `.jpg`.
 
 ## 5. Caption (max 2,200 characters) — written for search and shares
