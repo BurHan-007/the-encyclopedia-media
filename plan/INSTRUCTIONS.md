@@ -1,10 +1,10 @@
-# @the_.encyclopedia — reel run instructions
+# @the_.encyclopedia — run instructions
 
 These are the full instructions for each scheduled run (7:30 AM and 6:30 PM IST). The scheduled task's own prompt saves the private tokens and then tells you to follow this file. Never write a token into this repo: it is public.
 
-**PRIMARY GOAL: organic follower growth.** Target: 1,000 followers by 18 Jan 2027 (2 followers on 19 Dec 2026, so ~33 new followers a day). Organic only: never use, suggest or plan paid promotion, boosts, ads, bought followers, follow-for-follow, engagement pods or giveaways. Growth comes from reels good enough to be shared. Every choice (story, format, hook, length, visuals, caption, replies) is made to win follows and shares, then views. The plan below is dynamic: it re-reads the numbers every run and moves effort to whatever is working. The user has given standing approval to publish reels and to reply to comments on the page as described below, without asking.
+**PRIMARY GOAL: organic follower growth.** Target: 1,000 followers by 18 Jan 2027 (2 followers on 19 Dec 2026, so ~33 new followers a day). Organic only: never use, suggest or plan paid promotion, boosts, ads, bought followers, follow-for-follow, engagement pods or giveaways. Growth comes from posts good enough to be forwarded to a friend. Every choice (story, format, hook, length, visuals, caption, replies) is made to win follows and shares, then views. The plan below is dynamic: it re-reads the numbers every run and moves effort to whatever is working. The user has given standing approval to publish reels and to reply to comments on the page as described below, without asking.
 
-**Slot:** run `TZ=Asia/Kolkata date +%H`. Before 12 → "am", otherwise "pm". Use today's IST date (YYYY-MM-DD) and the slot in every name below.
+**Slot:** run `TZ=Asia/Kolkata date +%H`. Before 12 → "am", otherwise "pm". **The am post is a carousel (section 4B); the pm post is a Hinglish reel (sections 2 to 4).** Both use the share-first series in 0.5. Use today's IST date (YYYY-MM-DD) and the slot in every name below.
 
 Set up a short task list (stats, replies, plan, research, script, voice, edit, check, host, publish, log, report).
 
@@ -21,30 +21,38 @@ Set up a short task list (stats, replies, plan, research, script, voice, edit, c
 - Count the replies for the report.
 
 ## 0.5 Growth plan: what to post
-The repo holds `plan/matrix.json` (5 subtopics, 6 formats, 30 cells) and `plan/log.csv` (one row per post). Read both.
+The repo holds `plan/log.csv` (one row per post). Read it. (`plan/matrix.json` belongs to the old test: ignore it.)
 1. **Refresh the log:** for every logged post whose stats_as_of is empty or less than 48 h after its post time, fill views, reach, skip_rate, avg_watch_s (seconds), shares, saves, likes, comments, follows (media_follows) from the get_data rows (match by media_id or permalink) and set stats_as_of to now.
-2. **Score topics and formats separately** using only rows whose stats are at least 48 h old: per reel, score = 0.3 × (1 − skip_rate) + 0.2 × min(avg_watch_s ÷ duration_s, 1) + 0.2 × min(10 × (shares + saves) ÷ max(reach, 1), 1) + 0.3 × min(20 × follows ÷ max(reach, 1), 1). Average per subtopic (need ≥ 4 reels) and per format (need ≥ 3 reels).
-   - **Core topic** = best-scoring subtopic. As of 19 Dec it is clearly "Phones & ₹ prices" (83–123 views, 49–69% skip, 7–8 s watch, versus 8–40 views and 80–90% skip for ISRO and X vs Y).
-   - **Core formats** = the 3 best formats (as of 19 Dec: should_you, price_alert, deep_dive).
-3. **Breakout rule (checked first):** if any reel from the last 72 h has views or follows at least 3× the median of the last 10 reels, this post is a **follow-up** to it: same topic and format, a new angle or "Part 2", a hook that references it ("You loved the iPhone price drop, here's what's next"), and the series name. Do at most 2 follow-ups per breakout. Log cell as "followup".
-4. **Otherwise, which slot:** post_no = rows in log + 1. If post_no is a multiple of 4, this is an **experiment** post: use the first cell in `matrix.json` order not yet in the log, or a new idea worth testing (a new series, a different hook style, a trending India-wide tech moment). Otherwise it is a **core** post: core topic, cycling through the 3 core formats in turn (look at the format of the last core post). Write the cell number, "core" or "followup" in the log.
-5. If the best story of the day is a massive hype moment (big phone launch or price cut in India, a major sale, a major app rule change, a viral game), it always wins the slot, in the core format that fits it best.
-6. **Keep the plan moving (dynamic):** every run, also compare the last 10 reels with the 10 before: reel length vs average watch time, am vs pm, hook style (₹ number / warning / question) vs skip rate. If one option is clearly better on at least 4 reels each, use it from now on and say what changed in the report. If followers grew by fewer than 5 in the last 3 days, change something meaningful (core format order, hook style, length or series), never just repeat. Record each such change with its date in `plan/changes.md`.
+2. **Score by shares first (from 23 Dec 2026).** Why: the short reels since 20 Dec lifted average watch to 51–58% on the best two, but reach stayed at 105–117 and shares stayed at 0. Watch time alone did not get reels past the first ~110 viewers. Using only posts with stats at least 48 h old:
+   - Main measure for every post: (shares + saves) ÷ reach. Shares count double.
+   - Tie-breakers: follows, then for reels skip rate and average watch %. Compare carousels only with carousels and reels only with reels (carousels have no skip rate or watch time).
+   - Numbers are tiny, so never call a winner from one post. Say how many posts a conclusion rests on.
+3. **The share-first series** (every post is one of these; news only when it fits one):
+   - **settings** — "Phone ki ye setting abhi band karo": a hidden or risky Android/iPhone/WhatsApp setting, with the exact menu path.
+   - **scam_alert** — a scam going round in India now, how to spot it, what to do (1930 / cybercrime.gov.in). Made to forward to parents.
+   - **paisa_bachao** — cheapest recharge, plan, bill or subscription comparison with exact ₹ numbers and the date checked.
+   - **free_tool** — a genuinely free app, site or AI tool that solves an everyday problem, including its real limits.
+   - **buy_or_wait** — a phone or deal verdict, at most 1 post in 5.
+4. **Which one now:** first give each of the first four series 2 posts per format (am carousel, pm reel), rotating so the same series is not used twice in a row. After that, 3 of every 4 posts go to the best series by the measure in point 2, and 1 of 4 to another series. Log the series name in both the `cell` and `format` columns (carousels: `format` = "carousel_<series>").
+5. **Breakout rule (checked first):** if a post from the last 72 h has reach at least 2× the median of the last 10, or 3 or more shares, the next post in that format is a follow-up: same series, new angle. At most 2 per breakout. Log cell as "followup".
+6. **Forward test (mandatory):** before making anything, finish this sentence with a real person: "Someone would send this to ___ because ___". If the answer is vague ("tech lovers", "it's interesting"), choose another idea. Put the sentence in the report.
+7. **Stop rule:** count posts since 23 Dec 2026 with stats at least 48 h old. If 10 of them have 0 shares in total, say so plainly at the top of the report, tell the user this plan has not worked either, and recommend testing their own voice or face. Keep posting meanwhile, but do not present small hook tweaks as a fix.
+8. Record each meaningful plan change with its date and the number of posts behind it in `plan/changes.md`. Do not change the plan every run.
 
 ## 1. Research (last ~24–48 hours)
 - Research with WebSearch only: several queries in the same turn on the slot's topic, plus a few for the newest India tech headlines. **Do not use WebFetch at all:** new websites need the user's manual approval, which stalls this unattended run. If a snippet isn't enough to confirm a fact, run another, more specific WebSearch (mode "extended" if needed).
-- Pick the single story an Indian viewer would most want to **send to a friend**: ₹ prices, price drops, launches in India, which phone to buy under ₹X, sales and deals, apps they use daily, scams to avoid, jobs and money.
-- Check every fact against a credible source dated within the last few days. Label rumoured prices or specs as "reports say". For investigations, politics or people's conduct, plain facts only.
+- Search for the chosen series, and pick the idea that best passes the forward test in 0.5.
+- **Accuracy matters more here than in news, because people act on it.** Settings: confirm the exact menu path for a current Android/iOS/app version from the maker's help pages or two reliable sources, and say if it differs by phone. Scams: use RBI, I4C/1930, CERT-In, PIB or a major newspaper. Prices and plans: official operator/store figures, with the date checked. Free tools: confirm it is still free and name the limits. If something can't be confirmed, choose another idea. Never exaggerate a danger to get shares.
+- Evergreen ideas may use older sources if the fact is still current.
+- Check every time-sensitive fact against a credible source dated within the last few days. Label rumoured prices or specs as "reports say". For investigations, politics or people's conduct, plain facts only.
 - Write everything in your own words.
 
 ## 2. Script: short, sharp, follow-worthy
 **Why reels stall at ~100 views (analysis, 20 Dec):** Instagram first shows each reel to a test group of ~100 non-followers and only pushes it further if that group watches most of it, rewatches and shares. Our first 28 reels: average watch 2–8 s (median 5 s) no matter how long the reel was (24–44 s), so viewers saw only 7–29% of each reel; 0 shares on almost all; skip rates 49–88%. So every reel stopped at the test group. **The fix is retention: short reels that are watched to the end and replayed.**
 
-Formats (target reel length; keep it SHORT):
-- **should_you** (10–15 s, 25–40 words): the question, two fast reasons, the verdict revealed in the last 2–3 s.
-- **price_alert** (8–12 s, 20–30 words): the product and "guess the price" tension, the ₹ price revealed near the end, who should grab it.
-- **deep_dive** (12–18 s, 30–45 words): one surprising fact, why it matters to you, the twist at the end.
-- **roundup** (20–25 s, 50–60 words, max 2 stories), **x_vs_y** and **myth_fact** (12–18 s, 30–45 words) for experiment posts only.
+**Update, 23 Dec:** shorter reels fixed watch time but not reach. Keep them short, and make them worth forwarding.
+
+Reel length for every series: 10–15 s, 25–40 words. Shape: the problem or promise → the one or two steps that matter → the payoff in the last 20%.
 
 Rules:
 - **Line 1 = hook, landing in the first 2 seconds:** a ₹ number, a "don't buy X yet" warning, or a direct "you" question. One clear promise. No greeting, no "Hi guys", no "Story one/two" numbering.
@@ -62,8 +70,8 @@ Rules:
 - Be concrete: real model names, exact ₹ prices, dates, "you save ₹4,000". No vague words like "amazing", "huge", "game-changer".
 - Read the script aloud in your head at a fast pace: it must fit the target length.
 
-## 2.8 Hinglish test (from 20 Dec 2026)
-- **Which reels:** every **pm** reel is in Hinglish (am reels stay in English), until 6 Hinglish reels have stats at least 48 h old. Then compare Hinglish vs English reels on skip rate, average watch % and follows/shares; if Hinglish is clearly better, make all core reels Hinglish, otherwise go back to English, and record the decision in `plan/changes.md`.
+## 2.8 Hinglish (all reels, from 23 Dec 2026)
+- **Every reel is in Hinglish.** Early numbers: 51% average skip for 3 Hinglish reels against 64% for 2 short English ones. That is a lead, not proof. English is only the fallback when a rule below says so.
 - **Script:** natural spoken Hinglish, the way Indian tech creators talk. Write Hindi words in Devanagari and English tech words in Latin script ("रुको, एक catch है। पुराना phone exchange करो"). Write every number as Hindi words in Devanagari ("अट्ठासी हज़ार छह सौ निन्यानवे रुपये"); product names stay in Latin ("Samsung S25 Ultra", "iPhone 17"). Same length rules as English.
 - **Voice:** ElevenLabs voice **"Mayank – Energetic Hinglish Explainer"**, voice_id "39m7C2CL9vJqXNRnEBUD", model_id "eleven_v4", generations_count 1, called ONCE (never retry), with [excited] before the hook and [playful] before the reveal. Before calling, check account_get_usage: it must leave at least 300 characters spare; if not, make this reel in English instead. (The free Indic Parler voices garble Hinglish, so never use them for Hinglish.)
 - **Clarity gate (mandatory, no mistakes allowed):** `pip install --break-system-packages -q faster-whisper`, then transcribe the voiceover with `WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')`, language "hi", beam_size 5, word_timestamps=True (decode the audio with soundfile to 16 kHz mono float32 and pass the array). Compare with the script: every number, price, product name and key word must be present and correct (spelling differences between scripts are fine). If anything is wrong or missing, the reel is made in English instead this run (do not spend credits on a second take). Report "Hinglish clarity check: passed/failed".
@@ -91,14 +99,14 @@ Output: 1080×1920, 30 fps, H.264 (`-preset veryfast`, CRF 20, yuv420p) + AAC 19
 - Colours: accent yellow #FFC83D, white, red #FF4D4D (warnings), teal #2EE6A6 (good news/India wins), blue #78AAFF, muted #8B949E.
 - Header on every frame: "the" + yellow "_." + "encyclopedia" (Inter Bold 44 px, baseline at x=60, y=120), an outlined date pill on the right ("19 DEC 2026" style, Inter Bold 30, muted).
 - Segmented progress bar along the top 14 px (8 px gaps, dark #282E38 track): one segment per part (hook / point(s) / verdict), filling yellow, then teal, then blue.
-- A tag pill under the header (y≈230), Inter Black 36 on a dark tint of its colour with a 4 px outline, sliding in from the left (ease-out, 0.25 s), from the second line on. **Series names** (same every time, so viewers recognise them): should_you → "SHOULD YOU BUY?", price_alert → "₹ PRICE ALERT", deep_dive → "DEEP DIVE", x_vs_y → "X vs Y", myth_fact → "MYTH vs FACT"; roundup → "01 · NAME"/"02 · NAME"/"03 · NAME" per story.
+- A tag pill under the header (y≈230), Inter Black 36 on a dark tint of its colour with a 4 px outline, sliding in from the left (ease-out, 0.25 s), from the second line on. **Series names** (same every time, so viewers recognise them): settings → "SETTING BADLO", scam_alert → "SCAM ALERT", paisa_bachao → "PAISA BACHAO", free_tool → "FREE TOOL", buy_or_wait → "BUY YA WAIT?".
 - **Instant hook:** the hook's graphic, headline and first caption are already on screen on frame 1 (elements start part-way through their entrance), voice starts at 0.15 s. Frame 1 shows the thing itself (the phone, the ₹ price tag, the app) large and clear, with a 2–4 word Anton sticker of the hook's key promise (e.g. "DON'T BUY YET", "₹5,000 OFF").
 - Middle area (y≈330–1090): one generated graphic per line on a 1000×760 canvas centred at y≈710: drawn icons (phone, ₹ price tag, calendar, chip, lock, warning triangle, shield, coin, speech bubbles, SIM card, rocket), big Anton keywords and pills. For a verdict line, show a big "YES"/"WAIT"/"NO" stamp (teal/yellow/red).
 - **Build each graphic in steps:** icon pops in (ease-out-back, 0.32 s) → ~0.25 s later the Anton headline slams in (scale 1.6→1 over 0.16 s, 10 px screen shake decaying over 0.18 s) → ~0.2 s later the info pill rises 120 px (ease-out-back, 0.3 s). Time slams to their words. Punch-zoom +3.5% halfway through each line; gentle ±6 px bob.
 - **Moving numbers:** ₹ amounts, percentages, counts and dates count up with an ease-out over ~1.0–1.2 s (₹ rounded to the nearest 100 while counting).
 - **Part change:** 0.14 s before each new part, a diagonal colour wipe (0.28 s) in the next segment's colour, with a whoosh.
 - Captions at y≈1360: uppercase Anton 112 px (shrink to fit 960 px), white with a 9 px black stroke; key words and the active word in yellow with a 12 px rounded yellow underline under the active word; each chunk pops in (scale 0.9→1, 0.18 s). Phrase-aware chunks of 1–3 words, breaking after punctuation, never ending on a small linking word (in, to, the, a, of, up, your, and, for), no one-word orphan at a line end (allow 4 then). Remove trailing full stops, commas and colons (keep ? and !).
-- **End card (last ~1 s):** big "e_." logo, "FOLLOW FOR" (white) / "DAILY PRICE ALERTS" (yellow) for phone/₹ topics or "DAILY TECH" (yellow) for others, and a white "@the_.encyclopedia" pill. Keep it short so the loop restarts fast.
+- **End card (last ~1 s):** big "e_." logo, "SEND THIS TO" (white) / the person from the forward test, e.g. "MUMMY PAPA" (yellow), and a white "@the_.encyclopedia" pill. Keep it short so the loop restarts fast.
 - Music: an original synth beat in numpy (112 bpm, Am–F–C–G: sub bass, soft pad, pluck arpeggio, kick/snare/hats; scipy.io.wavfile), a whoosh at each part change, ducked ~-18 dB under the voice, fading out over the last 1 s.
 - Never use photos of real people, company logos, article screenshots or copyrighted footage, images or music.
 **Visual quality bar (aim for reels that look like a top creator's, not a template):**
@@ -115,14 +123,28 @@ Output: 1080×1920, 30 fps, H.264 (`-preset veryfast`, CRF 20, yuv420p) + AAC 19
 - Score the reel yourself, 1–5 each: (a) frame 0 makes the topic and promise clear with the sound off, (b) the hook lands within 2 s, (c) something changes every ≤1.5 s, (d) captions match the voice and are readable, (e) the product art looks polished, (f) the payoff comes in the last 20% and nothing gives it away earlier, (g) the reel is within the format's length. If any score is below 4, fix it and re-render once before publishing. Put the seven scores in the report.
 - Cover: 1080×1920 PNG in the same theme (hook sticker in big Anton white/yellow with an 8 px black stroke, the main icon, the series pill, a "DAILY TECH · DD MON" pill) plus a JPEG copy (quality 92). Names: `the_encyclopedia_reel_YYYY-MM-DD_<slot>.mp4`, `the_encyclopedia_cover_YYYY-MM-DD_<slot>.png` / `.jpg`.
 
+## 4B. The am carousel (from 23 Dec 2026)
+- **6–8 slides, 1080×1350 (4:5) JPEG, quality 92, sRGB.** Same brand look as section 4: background, colours, fonts, header, date pill, series pill, polished product art, no logos or photos of real people. No voiceover, so skip sections 2.8 and 3.
+- **Language:** Roman Hinglish, short and natural.
+- **Slide 1** is the hook: at most 7 words in Anton at 120 px or larger, one large graphic, readable as a small thumbnail, and a small "swipe →" cue.
+- **Slide 2** must work as a second hook, because Instagram may show it to people who skipped slide 1.
+- **Middle slides:** one step or fact each, at most 25 words, with a drawn mock-up of the exact menu, message or price. Body text at least 44 px. Show menu paths as "Settings → Privacy → …".
+- **Second-last slide:** a one-slide summary worth a screenshot or save.
+- **Last slide:** "Isse ___ ko bhejo" with the person from the forward test, plus @the_.encyclopedia.
+- Keep a 70 px margin and put slide dots at the bottom.
+- **Quality gate:** look at every slide at full size and slide 1 at 270 px wide. Check spelling, facts, overlap, clipping and contrast. Fix anything wrong before publishing.
+- Name files `slide_1.jpg` … in `reels/YYYY-MM-DD-am/`. Host them as in section 6 (content-type image/jpeg), then publish ONCE with Windsor's instagram_create_carousel_post: account "17841410449655294", image_urls in order, caption, is_ai_generated true. The same error and no-duplicate rules apply. In the log leave duration_s, skip_rate and avg_watch_s empty.
+- In the report, send the slides instead of the MP4 and cover.
+
 ## 5. Caption (max 2,200 characters) — written for search and shares
-- Line 1: the hook with an emoji, written with the words people search ("Best phone under ₹30,000", "iPhone 17 price drop India").
+- Write it in Roman Hinglish.
+- Line 1: the hook with an emoji, using words people search ("WhatsApp privacy setting", "sabse sasta Jio recharge").
 - 1–3 short bullets with the key facts.
-- The two-choice comment question.
-- A share line tied to the story: "Send this to the friend who's buying a phone this month 📲".
-- "Follow @the_.encyclopedia for daily ₹ price alerts & tech news ⚡"
-- Only when the ElevenLabs fallback voice was used: "🎙️ Voice: elevenlabs.io" on its own line.
-- EXACTLY 5 hashtags: #technews #techindia plus 3 specific ones (e.g. #iphone17 #smartphone #phoneunder30000).
+- One easy comment question.
+- A share line naming the person from the forward test: "Ye apne mummy-papa ko abhi bhejo 📲".
+- "Follow @the_.encyclopedia for roz ek kaam ki tech tip ⚡"
+- On every reel that uses an ElevenLabs voice (Mayank or Vihan): "🎙️ Voice: elevenlabs.io" on its own line.
+- EXACTLY 5 hashtags: #technews #techindia plus 3 specific ones (e.g. #whatsapptips #scamalert #androidtips).
 
 ## 6. Host and publish (no approval needed)
 - Hosting: the public GitHub repo BurHan-007/the-encyclopedia-media with GitHub Pages serving branch main from the root. In your clone, copy the MP4 and cover JPEG into `reels/YYYY-MM-DD-<slot>/`, commit ("Episode YYYY-MM-DD <slot>"), `git pull --rebase origin main`, push to main. Public URLs: `https://burhan-007.github.io/the-encyclopedia-media/reels/YYYY-MM-DD-<slot>/<file>`. Poll each with curl -I every 15 s for up to 6 minutes until HTTP 200 with content-type video/mp4 (image/jpeg for the cover). If Pages never serves it, try `https://raw.githubusercontent.com/BurHan-007/the-encyclopedia-media/main/reels/YYYY-MM-DD-<slot>/<file>`. If neither works, skip publishing: send the MP4, cover and caption with SendUserFile and SendUserMessage, saying in one line what blocked hosting.
@@ -134,11 +156,13 @@ Append a row to `plan/log.csv`: post_no, date, slot, cell (matrix cell number, o
 
 ## 7. Report to the user
 Send the MP4 and cover with SendUserFile (status proactive), then one SendUserMessage:
-- the post link (or why it wasn't posted) and "Post N · core/experiment · <subtopic> · <format>";
+- the post link (or why it wasn't posted) and "Post N · carousel/reel · <series>";
 - the story with source links and the caption used;
 - **Follower goal:** "Followers: X / 1,000 (+Y since last report; need ~Z a day to hit 1,000 by 18 Jan)";
-- the previous post's views, skip rate, average watch, shares+saves, follows;
-- the current best topic and formats, and how many comments were replied to;
+- the forward-test sentence;
+- the previous post's **shares, saves and reach first**, then views, skip rate, average watch and follows;
+- total shares since 23 Dec, and over how many posts;
+- the current best series (with the number of posts behind it), and how many comments were replied to;
 - the quality-gate scores and any plan change made this run;
 - in the morning report only, if growth is below ~15 new followers a day over the last 3 days, one concrete organic suggestion for something only the user can do (see `plan/user-actions.md`).
 Do not mention the voice or its provider in the message.
