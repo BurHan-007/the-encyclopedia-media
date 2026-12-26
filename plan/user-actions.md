@@ -4,7 +4,7 @@ Organic only: the user does not want paid promotion, so never suggest boosts or 
 
 The daily runs pick one of these to suggest when follower growth is slow.
 
-1. **Profile:** set the Name field to "Tech Tips India | Phone & Scam Alerts" (the Name field is searchable), a one-line bio promise ("Roz ek kaam ki phone tip, scam alert aur paisa bachao trick 🇮🇳"), and the yellow "e_." logo as the profile picture.
+1. **Profile:** set the Name field to "Tech Tips India | Phone Prices" (searchable), a one-line bio ("Phone prices, sahi phone aur kaam ki phone tricks 🇮🇳"; no scam, bank or money words), and the yellow "e_." logo as the profile picture.
 2. **Pin the 3 best reels** to the top of the profile (highest follows/shares in plan/log.csv).
 3. **Send each post to 5–10 friends or relatives who would actually use the tip** (not mass groups). If none of them forwards it, the topic is weak: tell Claude.
 4. **Comment on bigger tech creators' new reels** (useful, early comments, not "follow me") from @the_.encyclopedia, 10 minutes a day.
