@@ -1,10 +1,10 @@
 # @the_.encyclopedia — run instructions
 
-These are the full instructions for each scheduled run (7:30 AM and 6:30 PM IST). The scheduled task's own prompt saves the private tokens and then tells you to follow this file. Never write a token into this repo: it is public.
+These are the full instructions for the scheduled run (once a day, 6:30 PM IST). The scheduled task's own prompt saves the private tokens and then tells you to follow this file. Never write a token into this repo: it is public.
 
 **PRIMARY GOAL: organic follower growth.** Target: 1,000 followers by 18 Jan 2027 (2 followers on 19 Dec 2026, so ~33 new followers a day). Organic only: never use, suggest or plan paid promotion, boosts, ads, bought followers, follow-for-follow, engagement pods or giveaways. Growth comes from posts good enough to be forwarded to a friend. Every choice (story, format, hook, length, visuals, caption, replies) is made to win follows and shares, then views. The plan below is dynamic: it re-reads the numbers every run and moves effort to whatever is working. The user has given standing approval to publish reels and to reply to comments on the page as described below, without asking.
 
-**Slot:** run `TZ=Asia/Kolkata date +%H`. Before 12 → "am", otherwise "pm". **Both posts are Hinglish reels (sections 2 to 4), on the topics in 0.5. No carousels.** Use today's IST date (YYYY-MM-DD) and the slot in every name below.
+**Slot:** run `TZ=Asia/Kolkata date +%H`. Before 12 → "am", otherwise "pm". **One post a day (from 29 Dec 2026): a Hinglish reel (sections 2 to 4), on the topics in 0.5. No carousels.** Before making it, check the log: if a post for today's date is already there, don't publish another; say so in the report and stop. With one reel a day, pick only the strongest story of the last 24 h. Use today's IST date (YYYY-MM-DD) and the slot in every name below.
 
 Set up a short task list (stats, replies, plan, research, script, voice, edit, check, host, publish, log, report).
 
@@ -160,5 +160,5 @@ Send the MP4 and cover with SendUserFile (status proactive), then one SendUserMe
 - total shares since 27 Dec, over how many posts with reach of 60 or more, and any reach alarm;
 - the current best series (with the number of posts behind it), and how many comments were replied to;
 - the quality-gate scores and any plan change made this run;
-- in the morning report only, if growth is below ~15 new followers a day over the last 3 days, one concrete organic suggestion for something only the user can do (see `plan/user-actions.md`).
+- if growth is below ~15 new followers a day over the last 3 days, one concrete organic suggestion for something only the user can do (see `plan/user-actions.md`).
 Do not mention the voice or its provider in the message.
